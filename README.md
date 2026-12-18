@@ -101,6 +101,22 @@ node install.js --pack           # 产物：<DSH_HOME>\downloads\dsh-balance-dis
 
 目录链接安装：按刷新按钮即可看到新代码。tgz 安装：**重启 DSH 桌面端**生效。
 
+## 市场安装一直转圈？
+
+从 DSH Market 点安装时，市场优先用 npm 包名；本插件发布 npm 之前，市场给的是 GitHub Release 的 tgz 直链，
+桌面端启动的 pnpm 拿不到系统代理，可能直连 GitHub 卡住（DSH 要等 10 分钟无输出才终止）。完整排查见
+[`docs/market-install-hang.md`](https://github.com/happyde2b/dsh-balance-display-simple/blob/main/docs/market-install-hang.md)。
+
+1. **先看是不是界面假卡住**：设置 → 插件 里若已出现 `dsh-balance-display-simple`，切到别的设置页再回来，或重启桌面端。
+2. **手动装本地 tgz（最稳）**：下载 Release 资产
+   `https://github.com/happyde2b/dsh-balance-display-simple/releases/latest/download/dsh-balance-display-simple.tgz`
+   （也可本机 `node install.js --pack` 打包），在 DSH 侧栏「插件 → 添加插件」填 tgz 绝对路径 → 安装 → 立即启用 → 重启桌面端。
+3. **让 pnpm 走代理**：在 profile 目录（如 `<DSH_HOME>\profiles\desktop\.npmrc`）写入
+   `proxy=http://127.0.0.1:<端口>`、`https-proxy=http://127.0.0.1:<端口>`、
+   `noproxy=registry.npmjs.org,registry.npmmirror.com,127.0.0.1,localhost`，重启 DSH 再试。
+
+已发布到 npm 后，市场会自动优先用 npm 安装，绕开 GitHub 直连。
+
 ## 配置
 
 暂无配置项。轮询间隔在 `lib/client.js` 顶部 `REFRESH_MS = 60000`，改后重启桌面端。

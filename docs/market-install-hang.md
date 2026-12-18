@@ -123,7 +123,7 @@ $env:HTTPS_PROXY='http://127.0.0.1:7890'
 1. 准备好 npm 登录（2FA 需要本人完成），确认 `package.json` 的 `files`、`exports`、`icon`、`dsh` 字段完整。
 2. 执行 `npm publish --access public`（或配置 CI 在发布 GitHub Release 时发布）。
 3. 验证：`npm view dsh-balance-display-simple` 能看到版本；`https://registry.npmjs.org/dsh-balance-display-simple` 返回 200。
-4. 更新市场目录（awesome-dsh-plugin / dsh-market 数据）中的条目，把 `npm` 设为 `dsh-balance-display-simple`；之后安装目标会变成 npm 包名，走 npm registry 而不是 GitHub Release tarball。
+4. 不需要改市场目录的条目：awesome-dsh-plugin 的 `contributing.md` 写明 npm 映射由 registry 自动采集，条目里没有 `npm` 字段，手写 `npm:` 会被校验拒绝。发布后等下一次 nightly 构建把 npm 映射写进目录，市场安装目标就会变成 npm 包名，走 npm registry 而不是 GitHub Release tarball。
 5. 在 README 补一段「市场安装卡住时的手动安装/代理说明」。
 
 ### E. 平台侧应做的修复（给 dshmarket / DSH Desktop 维护者）
@@ -137,5 +137,5 @@ $env:HTTPS_PROXY='http://127.0.0.1:7890'
 
 - [ ] 在另一台电脑记录 DSH Desktop / dshmarket 版本与 `.dsh-market/log.ndjson`、`.plugin-manager/logs/operation-*/pnpm.log`；
 - [ ] 若确认是 GitHub 下载超时：优先用手动 tgz（6.A）立即解决，或配置 pnpm 代理（6.B）；
-- [ ] 作者发布 npm 包并更新市场目录的 `npm` 字段（6.D）；
+- [ ] 作者发布 npm 包（`dsh-balance-display-simple`）；市场目录的 npm 映射由 nightly 构建自动采集，无需手改条目（6.D）；
 - [ ] 若日志显示 `exit=0 hot=true`，按 #904 处理 UI 状态即可。
